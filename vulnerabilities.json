@@ -1,0 +1,54 @@
+{
+  "apache httpd": {
+    "2.4.10": [
+      {
+        "cve": "CVE-2017-9798",
+        "ataque": "Exposição de dados sensíveis com ap_get_basic_auth_pw",
+        "descricao": "O uso de uma string não confiável na função ap_get_basic_auth_pw() pode permitir que um invasor descubra senhas de usuários.",
+        "metasploit": ["scanner/http/http_login", "scanner/http/http_version"]
+      },
+      {
+        "cve": "CVE-2021-26690",
+        "ataque": "DoS via mod_session",
+        "descricao": "Um cabeçalho Cookie especialmente elaborado para o mod_session pode causar uma desreferência de ponteiro nulo, levando a uma falha do servidor.",
+        "metasploit": ["scanner/http/http_version", "scanner/http/dir_scanner"]
+      },
+      {
+        "cve": "Shellshock (CVE-2014-6271)",
+        "ataque": "Execução remota de código via CGI",
+        "descricao": "A vulnerabilidade Shellshock no Bash pode ser explorada em servidores Apache com scripts CGI habilitados, permitindo a execução remota de código.",
+        "metasploit": ["exploit/multi/http/apache_mod_cgi_bash_env_exec"]
+      }
+    ]
+  },
+  "openssh": {
+    "6.7": [
+      {
+        "cve": "CVE-2016-0777",
+        "ataque": "Exposição de Chave Privada (Roaming)",
+        "descricao": "Uma falha no recurso de roaming do cliente OpenSSH (ativado por padrão em algumas distribuições) pode permitir que servidores maliciosos roubem chaves privadas do cliente.",
+        "metasploit": ["scanner/ssh/ssh_enumusers", "auxiliary/scanner/ssh/ssh_login"]
+      }
+    ]
+  },
+  "vsftpd": {
+    "2.3.4": [
+      {
+        "cve": "CVE-2011-2523",
+        "ataque": "Backdoor Command Execution",
+        "descricao": "A versão 2.3.4 do vsftpd foi distribuída com um backdoor que abre um shell na porta 6200 ao receber uma sequência específica de caracteres no nome de usuário.",
+        "metasploit": ["exploit/unix/ftp/vsftpd_234_backdoor"]
+      }
+    ]
+  },
+  "samba smbd": {
+    "4.1.17": [
+      {
+        "cve": "CVE-2017-7494 (SambaCry)",
+        "ataque": "Execução Remota de Código",
+        "descricao": "Permite que um cliente malicioso carregue uma biblioteca compartilhada para um compartilhamento gravável e, em seguida, faça com que o servidor a carregue e execute.",
+        "metasploit": ["exploit/linux/samba/is_known_pipename"]
+      }
+    ]
+  }
+}
