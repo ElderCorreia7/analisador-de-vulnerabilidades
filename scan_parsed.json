@@ -1,67 +1,67 @@
 {
     "openssh_6.7p1_Debian_5": {
-        "versao": "6.7p1 Debian 5",
-        "sistema": "protocol 2.0",
-        "vulnerabilidades": [
+        "version": "6.7p1 Debian 5",
+        "system": "protocol 2.0",
+        "vulnerabilities": [
             {
                 "cve": "CVE-2016-0777",
-                "ataque": "Exposição de Chave Privada (Roaming)",
-                "descricao": "Uma falha no recurso de roaming do cliente OpenSSH (ativado por padrão em algumas distribuições) pode permitir que servidores maliciosos roubem chaves privadas do cliente.",
-                "metasploit": [
+                "attack_type": "Exposição de Chave Privada (Roaming)",
+                "description": "Uma falha no recurso de roaming do cliente OpenSSH (ativado por padrão em algumas distribuições) pode permitir que servidores maliciosos roubem chaves privadas do cliente.",
+                "metasploit_modules": [
                     "scanner/ssh/ssh_enumusers",
                     "auxiliary/scanner/ssh/ssh_login"
                 ],
-                "fonte": "Base Local"
+                "source": "Local Database"
             }
         ]
     },
     "apache_httpd_2.4.10": {
-        "versao": "2.4.10",
-        "sistema": "Debian",
-        "vulnerabilidades": [
+        "version": "2.4.10",
+        "system": "Debian",
+        "vulnerabilities": [
             {
                 "cve": "CVE-2017-9798",
-                "ataque": "Exposição de dados sensíveis com ap_get_basic_auth_pw",
-                "descricao": "O uso de uma string não confiável na função ap_get_basic_auth_pw() pode permitir que um invasor descubra senhas de usuários.",
-                "metasploit": [
+                "attack_type": "Exposição de dados sensíveis com ap_get_basic_auth_pw",
+                "description": "O uso de uma string não confiável na função ap_get_basic_auth_pw() pode permitir que um invasor descubra senhas de usuários.",
+                "metasploit_modules": [
                     "scanner/http/http_login",
                     "scanner/http/http_version"
                 ],
-                "fonte": "Base Local"
+                "source": "Local Database"
             },
             {
                 "cve": "CVE-2021-26690",
-                "ataque": "DoS via mod_session",
-                "descricao": "Um cabeçalho Cookie especialmente elaborado para o mod_session pode causar uma desreferência de ponteiro nulo, levando a uma falha do servidor.",
-                "metasploit": [
+                "attack_type": "DoS via mod_session",
+                "description": "Um cabeçalho Cookie especialmente elaborado para o mod_session pode causar uma desreferência de ponteiro nulo, levando a uma falha do servidor.",
+                "metasploit_modules": [
                     "scanner/http/http_version",
                     "scanner/http/dir_scanner"
                 ],
-                "fonte": "Base Local"
+                "source": "Local Database"
             },
             {
                 "cve": "Shellshock (CVE-2014-6271)",
-                "ataque": "Execução remota de código via CGI",
-                "descricao": "A vulnerabilidade Shellshock no Bash pode ser explorada em servidores Apache com scripts CGI habilitados, permitindo a execução remota de código.",
-                "metasploit": [
+                "attack_type": "Execução remota de código via CGI",
+                "description": "A vulnerabilidade Shellshock no Bash pode ser explorada em servidores Apache com scripts CGI habilitados, permitindo a execução remota de código.",
+                "metasploit_modules": [
                     "exploit/multi/http/apache_mod_cgi_bash_env_exec"
                 ],
-                "fonte": "Base Local"
+                "source": "Local Database"
             }
         ]
     },
     "samba_smbd_4.1.17-Debian": {
-        "versao": "4.1.17-Debian",
-        "sistema": "workgroup: WORKGROUP",
-        "vulnerabilidades": [
+        "version": "4.1.17-Debian",
+        "system": "workgroup: WORKGROUP",
+        "vulnerabilities": [
             {
                 "cve": "CVE-2017-7494 (SambaCry)",
-                "ataque": "Execução Remota de Código",
-                "descricao": "Permite que um cliente malicioso carregue uma biblioteca compartilhada para um compartilhamento gravável e, em seguida, faça com que o servidor a carregue e execute.",
-                "metasploit": [
+                "attack_type": "Execução Remota de Código",
+                "description": "Permite que um cliente malicioso carregue uma biblioteca compartilhada para um compartilhamento gravável e, em seguida, faça com que o servidor a carregue e execute.",
+                "metasploit_modules": [
                     "exploit/linux/samba/is_known_pipename"
                 ],
-                "fonte": "Base Local"
+                "source": "Local Database"
             }
         ]
     }

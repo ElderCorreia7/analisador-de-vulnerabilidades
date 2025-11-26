@@ -35,9 +35,9 @@ def buscar_vulns_com_ia(servico, versao):
         Siga estritamente este formato para cada item da lista:
         {{
           "cve": "CVE-XXXX-XXXX ou nome comum",
-          "ataque": "Breve nome do tipo de ataque",
-          "descricao": "Uma descrição concisa da vulnerabilidade.",
-          "metasploit": ["modulo/exemplo/1", "modulo/exemplo/2"]
+          "attack_type": "Breve nome do tipo de ataque",
+          "description": "Uma descrição concisa da vulnerabilidade.",
+          "metasploit_modules": ["modulo/exemplo/1", "modulo/exemplo/2"]
         }}
         Se não houver vulnerabilidades conhecidas ou se a informação não for confiável, retorne uma lista JSON vazia: [].
         """
@@ -46,7 +46,7 @@ def buscar_vulns_com_ia(servico, versao):
         vulns_ia = json.loads(cleaned_response)
         
         for vuln in vulns_ia:
-            vuln['fonte'] = 'Gemini AI'
+            vuln['source'] = 'Gemini AI'
         return vulns_ia
     except Exception as e:
         print(f"Erro ao consultar a API do Gemini: {e}")
@@ -63,7 +63,7 @@ def buscar_vulnerabilidades(servico, versao, vuln_db):
             for db_versao, vulns in versoes.items():
                 if versao.startswith(db_versao):
                     for vuln in vulns:
-                        vuln['fonte'] = 'Base Local'
+                        vuln['source'] = 'Local Database'
                     vulnerabilidades_encontradas.extend(vulns)
     return vulnerabilidades_encontradas
 
@@ -79,9 +79,9 @@ def analisar_nmap(xml_file):
         tree = ET.parse(xml_file)
         root = tree.getroot()
     except FileNotFoundError:
-        return {"erro": f"Arquivo de scan '{xml_file}' não encontrado."}
+        return {"error": f"Arquivo de scan '{xml_file}' não encontrado."}
     except ET.ParseError:
-        return {"erro": f"Erro ao parsear o arquivo XML '{xml_file}'. Verifique se o formato é válido."}
+        return {"error": f"Erro ao parsear o arquivo XML '{xml_file}'. Verifique se o formato é válido."}
 
     resultados_finais = {}
 
@@ -116,9 +116,9 @@ def analisar_nmap(xml_file):
                 # Adiciona ao dicionário de resultados se ainda não existir
                 if chave_servico not in resultados_finais:
                     resultados_finais[chave_servico] = {
-                        "versao": versao,
-                        "sistema": sistema,
-                        "vulnerabilidades": vulns
+                        "version": versao,
+                        "system": sistema,
+                        "vulnerabilities": vulns
                     }
     return resultados_finais
 
